@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرید پرفیوم | ویترین لوکس عطر و محصولات مراقبتی اورجینال</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --bg-dark: #070709;
+            --bg-surface: #111217;
+            --bg-card: #161820;
+            --gold: #d4af37;
+            --gold-light: #f6df8d;
+            --gold-grad: linear-gradient(135deg, #f6df8d 0%, #d4af37 55%, #9a7414 100%);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-gold: rgba(212, 175, 55, 0.28);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* هدر ثابت و شیشه‌ای */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(7, 7, 9, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .header-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold);
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.35);
+        }
+
+        .brand-text h1 {
+            font-size: 1.22rem;
+            font-weight: 900;
+            background: var(--gold-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-text span {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 460px;
+            min-width: 220px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-gold);
+            color: var(--text-main);
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            outline: none;
+            transition: 0.25s;
+        }
+
+        .search-bar input:focus {
+            background: rgba(255, 255, 255, 0.09);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-gold {
+            background: var(--gold-grad);
+            color: #070709;
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+            transition: 0.25s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.55);
+        }
+
+        /* =========================================================
+           بخش اول: ویترین چرخان سه‌بعدی محصولات واقعی (3D Carousel)
+           ========================================================= */
+        .showcase-hero {
+            position: relative;
+            padding: 36px 20px 54px;
+            background: radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.16) 0%, rgba(7, 7, 9, 1) 72%);
+            border-bottom: 1px solid var(--border-gold);
+            overflow: hidden;
+        }
+
+        .showcase-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 28px;
+        }
+
+        .showcase-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            padding: 5px 16px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .showcase-header h2 {
+            font-size: 1.95rem;
+            font-weight: 900;
+            background: var(--gold-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .showcase-header p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* صحنه چرخان محصولات */
+        .carousel-stage {
+            position: relative;
+            max-width: 1200px;
+            height: 410px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1200px;
+            user-select: none;
+            touch-action: pan-y;
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 270px;
+            background: linear-gradient(160deg, #1b1e28 0%, #0f1015 100%);
+            border: 1px solid var(--border-gold);
+            border-radius: 22px;
+            padding: 18px;
+            text-align: center;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, filter 0.65s ease;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+            cursor: pointer;
+        }
+
+        .carousel-item.active {
+            border-color: var(--gold-light);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 30px rgba(212, 175, 55, 0.28);
+            cursor: default;
+        }
+
+        .c-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--gold-grad);
+            color: #070709;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .c-img-box {
+            width: 100%;
+            height: 195px;
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.4) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+
+        .c-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .c-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .c-price {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--gold-light);
+            margin-bottom: 12px;
+        }
+
+        .c-btn {
+            display: block;
+            width: 100%;
+            background: var(--gold-grad);
+            color: #070709;
+            padding: 9px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            transition: 0.2s;
+        }
+
+        .c-btn:hover {
+            filter: brightness(1.08);
+        }
+
+        /* کنترل‌های چرخش ویترین */
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .nav-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-light);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-circle:hover {
+            background: var(--gold-grad);
+            color: #070709;
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            width: 26px;
+            border-radius: 999px;
+            background: var(--gold-light);
+        }
+
+        /* =========================================================
+           بخش دوم: ویترین کامل دسته‌بندی و شبکه تمام محصولات
+           ========================================================= */
+        .catalog-section {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 44px 20px;
+        }
+
+        .trust-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 36px;
+        }
+
+        .trust-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 14px 16px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .trust-card span.ico {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .section-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .section-bar h3 {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--gold-light);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 24px;
+        }
+
+        .tab {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            padding: 9px 20px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.25s;
+        }
+
+        .tab:hover, .tab.active {
+            background: var(--gold-grad);
+            color: #070709;
+            border-color: transparent;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(7, 7, 9, 0.85);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 8px;
+            z-index: 2;
+        }
+
+        .card-thumb {
+            width: 100%;
+            height: 205px;
+            background: radial-gradient(circle, #1f232e 0%, #0d0e13 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 12px;
+            transition: 0.35s;
+        }
+
+        .card:hover .card-thumb img {
+            transform: scale(1.06);
+        }
+
+        .card-cat {
+            font-size: 0.75rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .card-name {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 8px;
+            min-height: 48px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-foot {
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stock {
+            font-size: 0.75rem;
+            color: #34d399;
+            font-weight: 700;
+        }
+
+        .price {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        .order-btn {
+            width: 100%;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-align: center;
+            transition: 0.25s;
+        }
+
+        .order-btn:hover {
+            background: var(--gold-grad);
+            color: #070709;
+        }
+
+        footer {
+            background: #040406;
+            border-top: 1px solid var(--border-gold);
+            padding: 36px 20px 24px;
+            margin-top: 30px;
+        }
+
+        .footer-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .f-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .f-pill:hover {
+            background: var(--gold-grad);
+            color: #070709;
+        }
+
+        .copy {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 640px) {
+            .showcase-header h2 {
+                font-size: 1.45rem;
+            }
+            .carousel-stage {
+                height: 380px;
+            }
+            .carousel-item {
+                width: 235px;
+                padding: 14px;
+            }
+            .c-img-box {
+                height: 165px;
+            }
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .card {
+                padding: 12px;
+            }
+            .card-thumb {
+                height: 145px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <a href="#" class="brand">
+                <img src="logo.png" alt="فرید پرفیوم" onerror="this.style.display='none'">
+                <div class="brand-text">
+                    <h1>فرید پرفیوم</h1>
+                    <span>FARID PERFUME</span>
+                </div>
+            </a>
+
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="جستجوی عطر، ادکلن، ژیلت، شامپو...">
+            </div>
+
+            <a href="https://t.me/Faridperfume_shop1405_bot" target="_blank" rel="noopener noreferrer" class="btn-gold">
+                <span>ورود به فروشگاه آنلاین</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ویترین چرخان سه‌بعدی محصولات واقعی در صفحه اول -->
+    <section class="showcase-hero">
+        <div class="showcase-header">
+            <span class="showcase-badge">ویترین زنده و چرخان محصولات</span>
+            <h2>اصالتی که در ذهن می‌ماند</h2>
+            <p>محصولات منتخب فروشگاه به ترتیب در ویترین چرخان نمایش داده می‌شوند؛ برای مشاهده جزئیات یا خرید، روی هر محصول کلیک کنید.</p>
+        </div>
+
+        <div class="carousel-stage" id="carouselStage"></div>
+
+        <div class="carousel-controls">
+            <button class="nav-circle" id="prevBtn" aria-label="قبلی">❯</button>
+            <div class="carousel-dots" id="carouselDots"></div>
+            <button class="nav-circle" id="nextBtn" aria-label="بعدی">❮</button>
+        </div>
+    </section>
+
+    <!-- بخش کامل تمام محصولات و دسته‌بندی -->
+    <section class="catalog-section" id="catalog">
+        <div class="trust-strip">
+            <div class="trust-card"><span class="ico">🛡️</span><span>ضمانت ۱۰۰٪ اصالت و بچ‌کد</span></div>
+            <div class="trust-card"><span class="ico">💎</span><span>واردات مستقیم بدون واسطه</span></div>
+            <div class="trust-card"><span class="ico">🚀</span><span>ارسال سریع به سراسر کشور</span></div>
+            <div class="trust-card"><span class="ico">💬</span><span>ثبت سفارش مستقیم و پشتیبانی</span></div>
+        </div>
+
+        <div class="section-bar">
+            <h3>تمام محصولات فروشگاه</h3>
+            <span id="countLabel" style="color: var(--text-muted); font-size: 0.88rem;">در حال بارگذاری...</span>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-cat="all">همه محصولات</button>
+            <button class="tab" data-cat="perfume">عطر و ادکلن</button>
+            <button class="tab" data-cat="gillette">تیغ و ژیلت</button>
+            <button class="tab" data-cat="shampoo">شامپوهای وارداتی</button>
+            <button class="tab" data-cat="oral">مسواک و بهداشت</button>
+        </div>
+
+        <div class="grid" id="productsGrid"></div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <h4 style="color: var(--gold-light); font-size: 1.15rem; margin-bottom: 4px;">فرید پرفیوم | FARID PERFUME</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">مرجع تخصصی عرضه عطرهای اورجینال و محصولات مراقبت شخصی</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://t.me/Faridperfume_shop1405_bot" target="_blank" rel="noopener noreferrer" class="f-pill">ثبت سفارش سریع</a>
+                <a href="https://t.me/Faridperfume_shop1405_bot" target="_blank" rel="noopener noreferrer" class="f-pill">پشتیبانی مشتریان</a>
+                <a href="https://t.me/Faridperfume_shop1405_bot" target="_blank" rel="noopener noreferrer" class="f-pill">پیگیری مرسوله</a>
+            </div>
+        </div>
+        <div class="copy">تمامی حقوق برای برند فرید پرفیوم محفوظ است © ۱۴۰۵</div>
+    </footer>
+
+    <script>
+        const BOT_URL = "https://t.me/Faridperfume_shop1405_bot";
+        const JSON_URL = "https://raw.githubusercontent.com/Amirandedx/farid-shop-bot/main/products.json";
+
+        // محصولات پیش‌فرض با تصاویر واقعی عطر و مراقبتی تا زمانی که محصولات ربات بارگذاری شوند
+        const fallbackProducts = [
+            {
+                id: 1,
+                name: "ادکلن اورجینال دیور ساواج (Dior Sauvage)",
+                category: "perfume",
+                categoryLabel: "عطر و ادکلن",
+                price: "استعلام قیمت لحظه‌ای",
+                description: "رایحه خنک و جذاب با ماندگاری بالا و ضمانت اصالت کالا",
+                image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "پک تیغ اصلاح ژیلت فیوژن پروگلاید اصل",
+                category: "gillette",
+                categoryLabel: "تیغ و ژیلت",
+                price: "موجود در انبار",
+                description: "۵ لبه فوق‌العاده تیز با نوار روان کننده آلوئه‌ورا، وارداتی",
+                image: "https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "ادوپرفیوم لوکس بلو شنل (Bleu de Chanel)",
+                category: "perfume",
+                categoryLabel: "عطر و ادکلن",
+                price: "استعلام قیمت لحظه‌ای",
+                description: "رایحه چوبی و معطر، مناسب آقایان خاص‌پسند با بچ‌کد اصلی",
+                image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "شامپو تخصصی تقویتی و ضدریزش وارداتی",
+                category: "shampoo",
+                categoryLabel: "شامپو و مراقبت مو",
+                price: "موجود در انبار",
+                description: "فرمولاسیون بدون سولفات حاوی کافئین و ویتامین‌های مغذی مو",
+                image: "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "مسواک حرفه‌ای اولترا سافت اورجینال",
+                category: "oral",
+                categoryLabel: "بهداشت دهان و دندان",
+                price: "موجود در انبار",
+                description: "الیاف بسیار نرم و متراکم برای محافظت کامل از لثه و مینای دندان",
+                image: "https://images.unsplash.com/photo-1559591937-e68fb336223a?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        let allProducts = [];
+        let currentCategory = 'all';
+        let activeSlide = 0;
+        let autoSlideTimer = null;
+
+        function formatPrice(price) {
+            if (!price) return "استعلام قیمت";
+            if (!isNaN(price)) {
+                return Number(price).toLocaleString('fa-IR') + ' تومان';
+            }
+            return price;
+        }
+
+        function detectCategory(item) {
+            if (item.category) return item.category;
+            const text = ((item.name || item.title || '') + ' ' + (item.description || '')).toLowerCase();
+            if (text.includes('عطر') || text.includes('ادکلن') || text.includes('perfume')) return 'perfume';
+            if (text.includes('ژیلت') || text.includes('تیغ') || text.includes('gillette')) return 'gillette';
+            if (text.includes('شامپو') || text.includes('shampoo')) return 'shampoo';
+            if (text.includes('مسواک') || text.includes('خمیردندان')) return 'oral';
+            return 'perfume';
+        }
+
+        /* ==========================================
+           منطق ویترین چرخان سه‌بعدی محصولات
+           ========================================== */
+        function buildCarousel() {
+            const stage = document.getElementById('carouselStage');
+            const dotsWrap = document.getElementById('carouselDots');
+            const items = allProducts.slice(0, 10); // حداکثر ۱۰ محصول ویژه در ویترین چرخان
+
+            if (items.length === 0) return;
+
+            stage.innerHTML = items.map((p, idx) => {
+                const title = p.name || p.title || 'محصول اورجینال';
+                const img = p.image || p.photo || p.img || 'logo.png';
+                const orderLink = p.id ? (BOT_URL + '?start=prod_' + p.id) : BOT_URL;
+
+                return `
+                    <div class="carousel-item" data-index="${idx}" onclick="selectSlide(${idx})">
+                        <span class="c-badge">اورجینال</span>
+                        <div class="c-img-box">
+                            <img src="${img}" alt="${title}" onerror="this.src='logo.png'">
+                        </div>
+                        <div class="c-title">${title}</div>
+                        <div class="c-price">${formatPrice(p.price)}</div>
+                        <a href="${orderLink}" target="_blank" rel="noopener noreferrer" class="c-btn" onclick="event.stopPropagation()">
+                            خرید مستقیم از فروشگاه
+                        </a>
+                    </div>
+                `;
+            }).join('');
+
+            dotsWrap.innerHTML = items.map((_, idx) => `
+                <div class="dot" data-index="${idx}" onclick="selectSlide(${idx})"></div>
+            `).join('');
+
+            updateCarouselPositions();
+            startAutoSlide();
+        }
+
+        function updateCarouselPositions() {
+            const cards = document.querySelectorAll('.carousel-item');
+            const dots = document.querySelectorAll('.dot');
+            const total = cards.length;
+            if (total === 0) return;
+
+            const isMobile = window.innerWidth < 640;
+            const spreadX = isMobile ? 155 : 270;
+
+            cards.forEach((card, i) => {
+                let diff = i - activeSlide;
+                if (diff > total / 2) diff -= total;
+                if (diff < -total / 2) diff += total;
+
+                card.classList.remove('active');
+
+                if (diff === 0) {
+                    card.classList.add('active');
+                    card.style.transform = 'translateX(0px) scale(1.06) translateZ(80px)';
+                    card.style.zIndex = 30;
+                    card.style.opacity = '1';
+                    card.style.filter = 'brightness(1)';
+                } else if (diff === 1 || diff === -1) {
+                    const dir = diff > 0 ? 1 : -1;
+                    card.style.transform = `translateX(${dir * spreadX}px) scale(0.84) rotateY(${-dir * 18}deg)`;
+                    card.style.zIndex = 20;
+                    card.style.opacity = '0.78';
+                    card.style.filter = 'brightness(0.72)';
+                } else if (diff === 2 || diff === -2) {
+                    const dir = diff > 0 ? 1 : -1;
+                    card.style.transform = `translateX(${dir * spreadX * 1.65}px) scale(0.68) rotateY(${-dir * 28}deg)`;
+                    card.style.zIndex = 10;
+                    card.style.opacity = '0.35';
+                    card.style.filter = 'brightness(0.5)';
+                } else {
+                    card.style.transform = 'translateX(0px) scale(0.5)';
+                    card.style.zIndex = 1;
+                    card.style.opacity = '0';
+                }
+            });
+
+            dots.forEach((d, i) => {
+                d.classList.toggle('active', i === activeSlide);
+            });
+        }
+
+        function selectSlide(idx) {
+            const total = document.querySelectorAll('.carousel-item').length;
+            if (total === 0) return;
+            activeSlide = (idx + total) % total;
+            updateCarouselPositions();
+            resetAutoSlide();
+        }
+
+        function nextSlide() {
+            selectSlide(activeSlide + 1);
+        }
+
+        function prevSlide() {
+            selectSlide(activeSlide - 1);
+        }
+
+        function startAutoSlide() {
+            clearInterval(autoSlideTimer);
+            autoSlideTimer = setInterval(nextSlide, 3400);
+        }
+
+        function resetAutoSlide() {
+            startAutoSlide();
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', nextSlide);
+        document.getElementById('prevBtn').addEventListener('click', prevSlide);
+        window.addEventListener('resize', updateCarouselPositions);
+
+        // پشتیبانی از کشیدن انگشت (Swipe) روی موبایل
+        let touchStartX = 0;
+        const stageEl = document.getElementById('carouselStage');
+        stageEl.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        stageEl.addEventListener('touchend', e => {
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diff) > 40) {
+                diff > 0 ? prevSlide() : nextSlide();
+            }
+        }, { passive: true });
+
+        /* ==========================================
+           شبکه کامل محصولات و فیلترها
+           ========================================== */
+        function renderGrid(list) {
+            const grid = document.getElementById('productsGrid');
+            const countLabel = document.getElementById('countLabel');
+            countLabel.textContent = list.length.toLocaleString('fa-IR') + ' کالا در ویترین';
+
+            if (list.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding: 40px; color:#94a3b8;">محصولی با این مشخصات یافت نشد.</div>';
+                return;
+            }
+
+            grid.innerHTML = list.map(p => {
+                const title = p.name || p.title || 'محصول اورجینال';
+                const desc = p.description || p.desc || 'تضمین اصالت کالا و ارسال سریع از فرید پرفیوم';
+                const img = p.image || p.photo || p.img || 'logo.png';
+                const catLabel = p.categoryLabel || 'کالای اورجینال';
+                const orderLink = p.id ? (BOT_URL + '?start=prod_' + p.id) : BOT_URL;
+
+                return `
+                    <div class="card">
+                        <span class="card-tag">ضمانت اصالت</span>
+                        <div>
+                            <div class="card-thumb">
+                                <img src="${img}" alt="${title}" onerror="this.src='logo.png'">
+                            </div>
+                            <div class="card-cat">${catLabel}</div>
+                            <div class="card-name">${title}</div>
+                            <div class="card-desc">${desc}</div>
+                        </div>
+                        <div class="card-foot">
+                            <div class="price-row">
+                                <span class="stock">● موجود</span>
+                                <span class="price">${formatPrice(p.price)}</span>
+                            </div>
+                            <a href="${orderLink}" target="_blank" rel="noopener noreferrer" class="order-btn">
+                                ثبت سفارش در فروشگاه
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterProducts() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            const filtered = allProducts.filter(p => {
+                const title = (p.name || p.title || '').toLowerCase();
+                const desc = (p.description || p.desc || '').toLowerCase();
+                const cat = detectCategory(p);
+                const okCat = currentCategory === 'all' || cat === currentCategory;
+                const okSearch = !q || title.includes(q) || desc.includes(q);
+                return okCat && okSearch;
+            });
+            renderGrid(filtered);
+        }
+
+        async function initStore() {
+            try {
+                const res = await fetch(JSON_URL + '?t=' + Date.now());
+                if (res.ok) {
+                    const data = await res.json();
+                    const items = Array.isArray(data) ? data : (data.products || Object.values(data));
+                    if (items && items.length > 0) {
+                        allProducts = items;
+                        buildCarousel();
+                        filterProducts();
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.log("Using initial showcase products");
+            }
+            allProducts = fallbackProducts;
+            buildCarousel();
+            filterProducts();
+        }
+
+        document.querySelectorAll('.tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.cat;
+                filterProducts();
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', filterProducts);
+
+        initStore();
+    </script>
+</body>
+</html>
