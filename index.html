@@ -2,13 +2,13 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>فرید پرفیوم | ویترین لوکس عطر و محصولات مراقبتی</title>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
         :root {
             --bg-dark: #060608;
-            --card-bg: rgba(18, 18, 24, 0.9);
+            --card-bg: rgba(18, 18, 24, 0.92);
             --gold-light: #fde68a;
             --gold-main: #f59e0b;
             --gold-dark: #b45309;
@@ -25,15 +25,14 @@
             font-family: 'Vazirmatn', sans-serif;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
             background-color: var(--bg-dark);
             color: var(--text-white);
-            overflow-x: hidden;
             line-height: 1.75;
+            scroll-behavior: smooth;
         }
 
         a {
@@ -52,8 +51,8 @@
 
         .ambient-light {
             position: fixed;
-            width: 480px;
-            height: 480px;
+            width: 440px;
+            height: 440px;
             border-radius: 50%;
             background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, transparent 70%);
             top: -130px;
@@ -67,7 +66,8 @@
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(6, 6, 8, 0.88);
+            width: 100%;
+            background: rgba(6, 6, 8, 0.9);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-gold);
@@ -76,68 +76,86 @@
         .header-inner {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 12px 20px;
+            padding: 10px 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 8px;
         }
 
+        /* لوگوی تایپوگرافی لوکس و خوانا */
         .brand-wrap {
             display: flex;
             align-items: center;
-            gap: 12px;
-        }
-
-        /* اصلاح لوگو به صورت دایره کامل و متناسب */
-        .brand-wrap img {
-            width: 48px;
-            height: 48px;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            border-radius: 50%;
-            background: #000;
-            border: 1.5px solid #f59e0b;
-            box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
+            gap: 10px;
             flex-shrink: 0;
         }
 
+        .brand-emblem {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #18181f, #09090c);
+            border: 1.5px solid #f59e0b;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            background-image: linear-gradient(145deg, #16161d, #08080a);
+            color: #fde68a;
+            position: relative;
+        }
+
+        .brand-emblem::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border-radius: 8px;
+            border: 1px solid rgba(253, 230, 138, 0.25);
+        }
+
         .brand-name {
-            font-size: 1.15rem;
+            font-size: 1.08rem;
             font-weight: 800;
             background: var(--gold-grad);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            white-space: nowrap;
         }
 
         .brand-en {
             display: block;
-            font-size: 0.65rem;
-            letter-spacing: 2.2px;
+            font-size: 0.6rem;
+            letter-spacing: 1.8px;
             color: var(--gold-light);
-            opacity: 0.78;
+            opacity: 0.8;
+            white-space: nowrap;
         }
 
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .btn-primary {
             background: var(--gold-grad);
             color: #09090b;
             font-weight: 800;
-            font-size: 0.85rem;
-            padding: 9px 18px;
+            font-size: 0.84rem;
+            padding: 9px 16px;
             border-radius: 999px;
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             box-shadow: 0 4px 18px rgba(245, 158, 11, 0.32);
             transition: 0.25s;
             border: none;
             cursor: pointer;
+            white-space: nowrap;
         }
 
         .btn-primary:hover {
@@ -150,32 +168,35 @@
             border: 1px solid var(--border-gold);
             color: var(--gold-light);
             font-weight: 600;
-            font-size: 0.85rem;
-            padding: 9px 18px;
+            font-size: 0.84rem;
+            padding: 9px 16px;
             border-radius: 999px;
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 6px;
             transition: 0.25s;
             cursor: pointer;
+            white-space: nowrap;
         }
 
         .btn-secondary:hover {
             background: rgba(245, 158, 11, 0.12);
         }
 
-        /* بخش اول و ویترین چرخان */
+        /* بخش اول و ویترین چرخان کاملا قفل شده در عرض صفحه */
         .hero {
             position: relative;
             z-index: 2;
+            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 36px 20px 30px;
+            padding: 32px 16px 28px;
             text-align: center;
+            overflow: hidden;
         }
 
         .hero h2 {
-            font-size: 2.2rem;
+            font-size: 2.15rem;
             font-weight: 900;
             margin-bottom: 14px;
             background: linear-gradient(to left, #ffffff 15%, #fde68a 60%, #f59e0b 100%);
@@ -185,18 +206,18 @@
 
         .hero-desc {
             max-width: 680px;
-            margin: 0 auto 26px;
+            margin: 0 auto 24px;
             color: #d1d5db;
-            font-size: 1rem;
+            font-size: 0.98rem;
             line-height: 1.9;
         }
 
         .hero-btns {
             display: flex;
             justify-content: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 34px;
+            margin-bottom: 30px;
         }
 
         .stage-3d {
@@ -208,6 +229,8 @@
             align-items: center;
             justify-content: center;
             margin-bottom: 16px;
+            overflow: hidden;
+            contain: layout paint;
             touch-action: pan-y;
         }
 
@@ -234,6 +257,7 @@
             box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85);
             transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, border-color 0.4s;
             cursor: pointer;
+            will-change: transform, opacity;
         }
 
         .card-3d.active {
@@ -349,9 +373,10 @@
         .products-section {
             position: relative;
             z-index: 2;
+            width: 100%;
             max-width: 1200px;
-            margin: 45px auto;
-            padding: 0 20px;
+            margin: 40px auto;
+            padding: 0 16px;
         }
 
         .section-head {
@@ -364,7 +389,7 @@
         }
 
         .section-head h3 {
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 800;
             color: var(--gold-light);
         }
@@ -379,9 +404,9 @@
             background: rgba(255,255,255,0.05);
             border: 1px solid rgba(255,255,255,0.12);
             color: #d1d5db;
-            padding: 7px 16px;
+            padding: 7px 15px;
             border-radius: 999px;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             cursor: pointer;
             transition: 0.25s;
         }
@@ -396,7 +421,7 @@
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
+            gap: 18px;
         }
 
         .item-card {
@@ -448,7 +473,6 @@
             margin-bottom: 8px;
         }
 
-        /* نمایش کامل توضیحات بدون بریده شدن */
         .item-desc {
             font-size: 0.83rem;
             color: #d1d5db;
@@ -478,9 +502,10 @@
         footer {
             position: relative;
             z-index: 2;
+            width: 100%;
             border-top: 1px solid var(--border-gold);
             background: rgba(5, 5, 7, 0.96);
-            padding: 32px 20px 22px;
+            padding: 30px 16px 22px;
             margin-top: 50px;
         }
 
@@ -510,10 +535,18 @@
         }
 
         @media (max-width: 640px) {
-            .hero h2 { font-size: 1.6rem; }
-            .stage-3d { height: 405px; }
-            .ring-3d, .card-3d { width: 245px; height: 365px; }
-            .card-3d-img { height: 155px; }
+            .header-inner { padding: 10px 12px; }
+            .brand-emblem { width: 38px; height: 38px; font-size: 0.95rem; }
+            .brand-name { font-size: 0.98rem; }
+            .brand-en { font-size: 0.55rem; letter-spacing: 1.3px; }
+            .nav-actions .btn-secondary { display: none; }
+            .nav-actions .btn-primary { padding: 8px 13px; font-size: 0.78rem; }
+
+            .hero h2 { font-size: 1.55rem; }
+            .hero-desc { font-size: 0.9rem; }
+            .stage-3d { height: 395px; }
+            .ring-3d, .card-3d { width: 235px; height: 355px; }
+            .card-3d-img { height: 150px; }
         }
     </style>
 </head>
@@ -525,7 +558,7 @@
     <header>
         <div class="header-inner">
             <a href="#" class="brand-wrap">
-                <img src="logo.jpg" alt="فرید پرفیوم" onerror="this.style.display='none'">
+                <div class="brand-emblem">FP</div>
                 <div>
                     <div class="brand-name">فرید پرفیوم</div>
                     <span class="brand-en">FARID PERFUME</span>
@@ -689,7 +722,7 @@
             if (!n) return;
 
             const mobile = window.innerWidth <= 640;
-            const offset = mobile ? 140 : 235;
+            const offset = mobile ? 125 : 235;
 
             cards.forEach((card, i) => {
                 let diff = i - currentIndex;
@@ -709,7 +742,7 @@
                     card.style.zIndex = '5';
                 } else {
                     const sign = diff > 0 ? 1 : -1;
-                    card.style.transform = `translate3d(${sign * offset * 1.4}px, 20px, -220px) scale(0.65)`;
+                    card.style.transform = `translate3d(${sign * offset * 1.15}px, 20px, -220px) scale(0.65)`;
                     card.style.opacity = '0';
                     card.style.zIndex = '1';
                 }
