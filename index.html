@@ -1,982 +1,910 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>فرید پرفیوم | ویترین لوکس عطر و محصولات مراقبتی اورجینال</title>
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <style>
-        :root {
-            --bg-dark: #070709;
-            --bg-surface: #111217;
-            --bg-card: #161820;
-            --gold: #d4af37;
-            --gold-light: #f6df8d;
-            --gold-grad: linear-gradient(135deg, #f6df8d 0%, #d4af37 55%, #9a7414 100%);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-gold: rgba(212, 175, 55, 0.28);
-            --border-subtle: rgba(255, 255, 255, 0.08);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Vazirmatn', sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            overflow-x: hidden;
-            line-height: 1.65;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background: rgba(7, 7, 9, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border-gold);
-        }
-
-        .header-inner {
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand img {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 1.5px solid var(--gold);
-            object-fit: cover;
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.35);
-        }
-
-        .brand-text h1 {
-            font-size: 1.22rem;
-            font-weight: 900;
-            background: var(--gold-grad);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .brand-text span {
-            font-size: 0.7rem;
-            letter-spacing: 2px;
-            color: var(--text-muted);
-            display: block;
-        }
-
-        .search-bar {
-            flex: 1;
-            max-width: 460px;
-            min-width: 220px;
-        }
-
-        .search-bar input {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-gold);
-            color: var(--text-main);
-            padding: 10px 16px;
-            border-radius: 999px;
-            font-size: 0.88rem;
-            outline: none;
-            transition: 0.25s;
-        }
-
-        .search-bar input:focus {
-            background: rgba(255, 255, 255, 0.09);
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
-        }
-
-        .btn-gold {
-            background: var(--gold-grad);
-            color: #070709;
-            padding: 10px 20px;
-            border-radius: 999px;
-            font-size: 0.88rem;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
-            transition: 0.25s;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-gold:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.55);
-        }
-
-        .showcase-hero {
-            position: relative;
-            padding: 36px 20px 54px;
-            background: radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.16) 0%, rgba(7, 7, 9, 1) 72%);
-            border-bottom: 1px solid var(--border-gold);
-            overflow: hidden;
-        }
-
-        .showcase-header {
-            text-align: center;
-            max-width: 720px;
-            margin: 0 auto 28px;
-        }
-
-        .showcase-header h2 {
-            font-size: 1.95rem;
-            font-weight: 900;
-            background: var(--gold-grad);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
-        }
-
-        .showcase-header p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.8;
-        }
-
-        .carousel-stage {
-            position: relative;
-            max-width: 1200px;
-            height: 410px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            perspective: 1200px;
-            user-select: none;
-            touch-action: pan-y;
-        }
-
-        .carousel-item {
-            position: absolute;
-            width: 270px;
-            background: linear-gradient(160deg, #1b1e28 0%, #0f1015 100%);
-            border: 1px solid var(--border-gold);
-            border-radius: 22px;
-            padding: 18px;
-            text-align: center;
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, filter 0.65s ease;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
-            cursor: pointer;
-        }
-
-        .carousel-item.active {
-            border-color: var(--gold-light);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 30px rgba(212, 175, 55, 0.28);
-            cursor: default;
-        }
-
-        .c-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: var(--gold-grad);
-            color: #070709;
-            font-size: 0.7rem;
-            font-weight: 800;
-            padding: 3px 10px;
-            border-radius: 999px;
-            z-index: 2;
-        }
-
-        .c-img-box {
-            width: 100%;
-            height: 195px;
-            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, rgba(0,0,0,0.4) 100%);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 14px;
-            overflow: hidden;
-        }
-
-        .c-img-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            padding: 10px;
-        }
-
-        .c-title {
-            font-size: 0.98rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 6px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .c-price {
-            font-size: 0.95rem;
-            font-weight: 800;
-            color: var(--gold-light);
-            margin-bottom: 12px;
-        }
-
-        .c-btn {
-            display: block;
-            width: 100%;
-            background: var(--gold-grad);
-            color: #070709;
-            padding: 9px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: 800;
-            transition: 0.2s;
-        }
-
-        .c-btn:hover {
-            filter: brightness(1.08);
-        }
-
-        .carousel-controls {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            margin-top: 16px;
-        }
-
-        .nav-circle {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            color: var(--gold-light);
-            font-size: 1.2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .nav-circle:hover {
-            background: var(--gold-grad);
-            color: #070709;
-        }
-
-        .carousel-dots {
-            display: flex;
-            gap: 8px;
-        }
-
-        .dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.2);
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .dot.active {
-            width: 26px;
-            border-radius: 999px;
-            background: var(--gold-light);
-        }
-
-        .catalog-section {
-            max-width: 1320px;
-            margin: 0 auto;
-            padding: 44px 20px;
-        }
-
-        .trust-strip {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-            margin-bottom: 36px;
-        }
-
-        .trust-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            padding: 14px 16px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 0.88rem;
-            font-weight: 700;
-        }
-
-        .trust-card span.ico {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: rgba(212, 175, 55, 0.14);
-            border: 1px solid var(--border-gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.15rem;
-            flex-shrink: 0;
-        }
-
-        .section-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-
-        .section-bar h3 {
-            font-size: 1.35rem;
-            font-weight: 900;
-            color: var(--gold-light);
-        }
-
-        .tabs {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding-bottom: 10px;
-            margin-bottom: 24px;
-        }
-
-        .tab {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-muted);
-            padding: 9px 20px;
-            border-radius: 999px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: 0.25s;
-        }
-
-        .tab:hover, .tab.active {
-            background: var(--gold-grad);
-            color: #070709;
-            border-color: transparent;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 18px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: 0.3s;
-            position: relative;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--gold);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
-        }
-
-        .card-tag {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            background: rgba(7, 7, 9, 0.85);
-            border: 1px solid var(--gold);
-            color: var(--gold-light);
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 3px 9px;
-            border-radius: 8px;
-            z-index: 2;
-        }
-
-        .card-thumb {
-            width: 100%;
-            height: 205px;
-            background: radial-gradient(circle, #1f232e 0%, #0d0e13 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            margin-bottom: 14px;
-        }
-
-        .card-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            padding: 12px;
-            transition: 0.35s;
-        }
-
-        .card:hover .card-thumb img {
-            transform: scale(1.06);
-        }
-
-        .card-cat {
-            font-size: 0.75rem;
-            color: var(--gold);
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .card-name {
-            font-size: 1rem;
-            font-weight: 800;
-            color: #ffffff;
-            margin-bottom: 8px;
-            min-height: 48px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .card-desc {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 14px;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .card-foot {
-            border-top: 1px solid var(--border-subtle);
-            padding-top: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .price-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .stock {
-            font-size: 0.75rem;
-            color: #34d399;
-            font-weight: 700;
-        }
-
-        .price {
-            font-size: 1.02rem;
-            font-weight: 800;
-            color: var(--gold-light);
-        }
-
-        .order-btn {
-            width: 100%;
-            background: rgba(212, 175, 55, 0.14);
-            border: 1px solid var(--gold);
-            color: var(--gold-light);
-            padding: 10px;
-            border-radius: 12px;
-            font-size: 0.88rem;
-            font-weight: 800;
-            text-align: center;
-            transition: 0.25s;
-        }
-
-        .order-btn:hover {
-            background: var(--gold-grad);
-            color: #070709;
-        }
-
-        footer {
-            background: #040406;
-            border-top: 1px solid var(--border-gold);
-            padding: 36px 20px 24px;
-            margin-top: 30px;
-        }
-
-        .footer-inner {
-            max-width: 1320px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 18px;
-            padding-bottom: 22px;
-            border-bottom: 1px solid var(--border-subtle);
-            margin-bottom: 16px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .f-pill {
-            background: var(--bg-card);
-            border: 1px solid var(--border-gold);
-            padding: 8px 18px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            transition: 0.2s;
-        }
-
-        .f-pill:hover {
-            background: var(--gold-grad);
-            color: #070709;
-        }
-
-        .copy {
-            text-align: center;
-            font-size: 0.8rem;
-            color: #64748b;
-        }
-
-        @media (max-width: 640px) {
-            .showcase-header h2 {
-                font-size: 1.45rem;
-            }
-            .carousel-stage {
-                height: 380px;
-            }
-            .carousel-item {
-                width: 235px;
-                padding: 14px;
-            }
-            .c-img-box {
-                height: 165px;
-            }
-            .grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 12px;
-            }
-            .card {
-                padding: 12px;
-            }
-            .card-thumb {
-                height: 145px;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <header>
-        <div class="header-inner">
-            <a href="#" class="brand">
-                <img src="logo.jpg" alt="فرید پرفیوم" onerror="this.style.display='none'">
-                <div class="brand-text">
-                    <h1>فرید پرفیوم</h1>
-                    <span>FARID PERFUME</span>
-                </div>
-            </a>
-
-            <div class="search-bar">
-                <input type="text" id="searchInput" placeholder="جستجوی عطر، ادکلن، ژیلت، شامپو...">
-            </div>
-
-            <a href="https://t.me/Faridperfume_shop1405_bot" target="_blank" rel="noopener noreferrer" class="btn-gold">
-                <span>ورود به فروشگاه آنلاین</span>
-            </a>
-        </div>
-    </header>
-
-    <section class="showcase-hero">
-        <div class="showcase-header">
-            <h2>اصالتی که در ذهن می‌ماند</h2>
-            <p>منتخب معتبرترین برندهای جهانی محصولات آرایشی و بهداشتی، ادکلن و اسپری اصل<br>با ضمانت بی‌قیدوشرط اصالت.</p>
-        </div>
-
-        <div class="carousel-stage" id="carouselStage"></div>
-
-        <div class="carousel-controls">
-            <button class="nav-circle" id="prevBtn" aria-label="قبلی">❯</button>
-            <div class="carousel-dots" id="carouselDots"></div>
-            <button class="nav-circle" id="nextBtn" aria-label="بعدی">❮</button>
-        </div>
-    </section>
-
-    <section class="catalog-section" id="catalog">
-        <div class="trust-strip">
-            <div class="trust-card"><span class="ico">🛡️</span><span>ضمانت ۱۰۰٪ اصالت و بچ‌کد</span></div>
-            <div class="trust-card"><span class="ico">💎</span><span>واردات مستقیم بدون واسطه</span></div>
-            <div class="trust-card"><span class="ico">🚀</span><span>ارسال سریع به سراسر کشور</span></div>
-            <div class="trust-card"><span class="ico">💬</span><span>ثبت سفارش مستقیم و پشتیبانی</span></div>
-        </div>
-
-        <div class="section-bar">
-            <h3>تمام محصولات فروشگاه</h3>
-            <span id="countLabel" style="color: var(--text-muted); font-size: 0.88rem;">در حال بارگذاری...</span>
-        </div>
-
-        <div class="tabs">
-            <button class="tab active" data-cat="all">همه محصولات</button>
-            <button class="tab" data-cat="perfume">عطر و ادکلن</button>
-            <button class="tab" data-cat="gillette">تیغ و ژیلت</button>
-            <button class="tab" data-cat="shampoo">شامپوهای وارداتی</button>
-            <button class="tab" data-cat="oral">مسواک و بهداشت</button>
-        </div>
-
-        <div class="grid" id="productsGrid"></div>
-    </section>
-
-    <footer>
-        <div class="footer-inner">
-            <div>
-                <h4 style="color: var(--gold-light); font-size: 1.15rem; margin-bottom: 4px;">فرید پرفیوم | FARID PERFUME</h4>
-                <p style="color: var(--text-muted); font-size: 0.85rem;">مرجع تخصصی عرضه عطرهای اورجینال و محصولات مراقبت شخصی</p>
-            </div>
-            <div class="footer-links">
-                <a href="https://t.me/Faridperfume_shop1405_bot" target="_blank" rel="noopener noreferrer" class="f-pill">ثبت سفارش سریع</a>
-                <a href="https://t.me/Faridperfume_shop1405_bot" target="_blank" rel="noopener noreferrer" class="f-pill">پشتیبانی مشتریان</a>
-                <a href="https://t.me/Faridperfume_shop1405_bot" target="_blank" rel="noopener noreferrer" class="f-pill">پیگیری مرسوله</a>
-            </div>
-        </div>
-        <div class="copy">تمامی حقوق برای برند فرید پرفیوم محفوظ است © ۱۴۰۵</div>
-    </footer>
-
-    <script>
-        const BOT_URL = "https://t.me/Faridperfume_shop1405_bot";
-        const JSON_URL = "https://raw.githubusercontent.com/Faridperfume/farid-shop-bot/main/products.json";
-        const SAFE_IMG_PERFUME = "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80";
-        const SAFE_IMG_GILLETTE = "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80";
-        const SAFE_IMG_SHAMPOO = "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=600&q=80";
-        const SAFE_IMG_ORAL = "https://images.unsplash.com/photo-1559591937-e68fb336223a?auto=format&fit=crop&w=600&q=80";
-
-        const fallbackProducts = [
-            {
-                id: 1,
-                name: "ادکلن اورجینال دیور ساواج (Dior Sauvage)",
-                category: "perfume",
-                categoryLabel: "عطر و ادکلن",
-                price: "استعلام قیمت لحظه‌ای",
-                description: "رایحه خنک و جذاب با ماندگاری بالا و ضمانت اصالت کالا",
-                image: SAFE_IMG_PERFUME
-            },
-            {
-                id: 2,
-                name: "پک تیغ اصلاح ژیلت فیوژن پروگلاید اصل",
-                category: "gillette",
-                categoryLabel: "تیغ و ژیلت",
-                price: "موجود در انبار",
-                description: "۵ لبه فوق‌العاده تیز با نوار روان کننده آلوئه‌ورا، وارداتی",
-                image: SAFE_IMG_GILLETTE
-            },
-            {
-                id: 3,
-                name: "ادوپرفیوم لوکس بلو شنل (Bleu de Chanel)",
-                category: "perfume",
-                categoryLabel: "عطر و ادکلن",
-                price: "استعلام قیمت لحظه‌ای",
-                description: "رایحه چوبی و معطر، مناسب آقایان خاص‌پسند با بچ‌کد اصلی",
-                image: SAFE_IMG_GILLETTE
-            },
-            {
-                id: 4,
-                name: "شامپو تخصصی تقویتی و ضدریزش وارداتی",
-                category: "shampoo",
-                categoryLabel: "شامپو و مراقبت مو",
-                price: "موجود در انبار",
-                description: "فرمولاسیون بدون سولفات حاوی کافئین و ویتامین‌های مغذی مو",
-                image: SAFE_IMG_SHAMPOO
-            },
-            {
-                id: 5,
-                name: "مسواک حرفه‌ای اولترا سافت اورجینال",
-                category: "oral",
-                categoryLabel: "بهداشت دهان و دندان",
-                price: "موجود در انبار",
-                description: "الیاف بسیار نرم و متراکم برای محافظت کامل از لثه و مینای دندان",
-                image: SAFE_IMG_ORAL
-            }
-        ];
-
-        let allProducts = [];
-        let currentCategory = 'all';
-        let activeSlide = 0;
-        let autoSlideTimer = null;
-
-        function formatPrice(price) {
-            if (!price) return "استعلام قیمت";
-            if (!isNaN(price)) {
-                return Number(price).toLocaleString('fa-IR') + ' تومان';
-            }
-            return price;
-        }
-
-        function detectCategory(item) {
-            if (item.category) return item.category;
-            const text = ((item.name || item.title || '') + ' ' + (item.description || '')).toLowerCase();
-            if (text.includes('عطر') || text.includes('ادکلن') || text.includes('perfume')) return 'perfume';
-            if (text.includes('ژیلت') || text.includes('تیغ') || text.includes('gillette')) return 'gillette';
-            if (text.includes('شامپو') || text.includes('shampoo')) return 'shampoo';
-            if (text.includes('مسواک') || text.includes('خمیردندان')) return 'oral';
-            return 'perfume';
-        }
-
-        function getValidImage(p) {
-            const raw = p.image || p.photo || p.img || p.image_url || "";
-            if (typeof raw === "string" && raw.trim() !== "" && !raw.includes("1621607512214")) {
-                return raw;
-            }
-            const cat = detectCategory(p);
-            if (cat === 'shampoo') return SAFE_IMG_SHAMPOO;
-            if (cat === 'oral') return SAFE_IMG_ORAL;
-            if (cat === 'gillette') return SAFE_IMG_GILLETTE;
-            return SAFE_IMG_PERFUME;
-        }
-
-        function buildCarousel() {
-            const stage = document.getElementById('carouselStage');
-            const dotsWrap = document.getElementById('carouselDots');
-            const items = allProducts.slice(0, 10);
-
-            if (items.length === 0) return;
-
-            stage.innerHTML = items.map((p, idx) => {
-                const title = p.name || p.title || 'محصول اورجینال';
-                const img = getValidImage(p);
-                const orderLink = p.id ? (BOT_URL + '?start=prod_' + p.id) : BOT_URL;
-
-                return `
-                    <div class="carousel-item" data-index="${idx}" onclick="selectSlide(${idx})">
-                        <span class="c-badge">اورجینال</span>
-                        <div class="c-img-box">
-                            <img src="${img}" alt="${title}" onerror="this.onerror=null; this.src='${SAFE_IMG_PERFUME}';">
-                        </div>
-                        <div class="c-title">${title}</div>
-                        <div class="c-price">${formatPrice(p.price)}</div>
-                        <a href="${orderLink}" target="_blank" rel="noopener noreferrer" class="c-btn" onclick="event.stopPropagation()">
-                            خرید مستقیم از فروشگاه
-                        </a>
-                    </div>
-                `;
-            }).join('');
-
-            dotsWrap.innerHTML = items.map((_, idx) => `
-                <div class="dot" data-index="${idx}" onclick="selectSlide(${idx})"></div>
-            `).join('');
-
-            updateCarouselPositions();
-            startAutoSlide();
-        }
-
-        function updateCarouselPositions() {
-            const cards = document.querySelectorAll('.carousel-item');
-            const dots = document.querySelectorAll('.dot');
-            const total = cards.length;
-            if (total === 0) return;
-
-            const isMobile = window.innerWidth < 640;
-            const spreadX = isMobile ? 155 : 270;
-
-            cards.forEach((card, i) => {
-                let diff = i - activeSlide;
-                if (diff > total / 2) diff -= total;
-                if (diff < -total / 2) diff += total;
-
-                card.classList.remove('active');
-
-                if (diff === 0) {
-                    card.classList.add('active');
-                    card.style.transform = 'translateX(0px) scale(1.06) translateZ(80px)';
-                    card.style.zIndex = 30;
-                    card.style.opacity = '1';
-                    card.style.filter = 'brightness(1)';
-                } else if (diff === 1 || diff === -1) {
-                    const dir = diff > 0 ? 1 : -1;
-                    card.style.transform = `translateX(${dir * spreadX}px) scale(0.84) rotateY(${-dir * 18}deg)`;
-                    card.style.zIndex = 20;
-                    card.style.opacity = '0.78';
-                    card.style.filter = 'brightness(0.72)';
-                } else if (diff === 2 || diff === -2) {
-                    const dir = diff > 0 ? 1 : -1;
-                    card.style.transform = `translateX(${dir * spreadX * 1.65}px) scale(0.68) rotateY(${-dir * 28}deg)`;
-                    card.style.zIndex = 10;
-                    card.style.opacity = '0.35';
-                    card.style.filter = 'brightness(0.5)';
-                } else {
-                    card.style.transform = 'translateX(0px) scale(0.5)';
-                    card.style.zIndex = 1;
-                    card.style.opacity = '0';
-                }
-            });
-
-            dots.forEach((d, i) => {
-                d.classList.toggle('active', i === activeSlide);
-            });
-        }
-
-        function selectSlide(idx) {
-            const total = document.querySelectorAll('.carousel-item').length;
-            if (total === 0) return;
-            activeSlide = (idx + total) % total;
-            updateCarouselPositions();
-            resetAutoSlide();
-        }
-
-        function nextSlide() {
-            selectSlide(activeSlide + 1);
-        }
-
-        function prevSlide() {
-            selectSlide(activeSlide - 1);
-        }
-
-        function startAutoSlide() {
-            clearInterval(autoSlideTimer);
-            autoSlideTimer = setInterval(nextSlide, 3400);
-        }
-
-        function resetAutoSlide() {
-            startAutoSlide();
-        }
-
-        document.getElementById('nextBtn').addEventListener('click', nextSlide);
-        document.getElementById('prevBtn').addEventListener('click', prevSlide);
-        window.addEventListener('resize', updateCarouselPositions);
-
-        let touchStartX = 0;
-        const stageEl = document.getElementById('carouselStage');
-        stageEl.addEventListener('touchstart', e => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-        stageEl.addEventListener('touchend', e => {
-            const diff = e.changedTouches[0].screenX - touchStartX;
-            if (Math.abs(diff) > 40) {
-                diff > 0 ? prevSlide() : nextSlide();
-            }
-        }, { passive: true });
-
-        function renderGrid(list) {
-            const grid = document.getElementById('productsGrid');
-            const countLabel = document.getElementById('countLabel');
-            countLabel.textContent = list.length.toLocaleString('fa-IR') + ' کالا در ویترین';
-
-            if (list.length === 0) {
-                grid.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding: 40px; color:#94a3b8;">محصولی با این مشخصات یافت نشد.</div>';
-                return;
-            }
-
-            grid.innerHTML = list.map(p => {
-                const title = p.name || p.title || 'محصول اورجینال';
-                const desc = p.description || p.desc || 'تضمین اصالت کالا و ارسال سریع از فرید پرفیوم';
-                const img = getValidImage(p);
-                const catLabel = p.categoryLabel || 'کالای اورجینال';
-                const orderLink = p.id ? (BOT_URL + '?start=prod_' + p.id) : BOT_URL;
-
-                return `
-                    <div class="card">
-                        <span class="card-tag">ضمانت اصالت</span>
-                        <div>
-                            <div class="card-thumb">
-                                <img src="${img}" alt="${title}" onerror="this.onerror=null; this.src='${SAFE_IMG_PERFUME}';">
-                            </div>
-                            <div class="card-cat">${catLabel}</div>
-                            <div class="card-name">${title}</div>
-                            <div class="card-desc">${desc}</div>
-                        </div>
-                        <div class="card-foot">
-                            <div class="price-row">
-                                <span class="stock">● موجود</span>
-                                <span class="price">${formatPrice(p.price)}</span>
-                            </div>
-                            <a href="${orderLink}" target="_blank" rel="noopener noreferrer" class="order-btn">
-                                ثبت سفارش در فروشگاه
-                            </a>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function filterProducts() {
-            const q = document.getElementById('searchInput').value.trim().toLowerCase();
-            const filtered = allProducts.filter(p => {
-                const title = (p.name || p.title || '').toLowerCase();
-                const desc = (p.description || p.desc || '').toLowerCase();
-                const cat = detectCategory(p);
-                const okCat = currentCategory === 'all' || cat === currentCategory;
-                const okSearch = !q || title.includes(q) || desc.includes(q);
-                return okCat && okSearch;
-            });
-            renderGrid(filtered);
-        }
-
-        async function initStore() {
-            try {
-                const res = await fetch(JSON_URL + '?t=' + Date.now());
-                if (res.ok) {
-                    const data = await res.json();
-                    const items = Array.isArray(data) ? data : (data.products || Object.values(data));
-                    if (items && items.length > 0) {
-                        allProducts = items;
-                        buildCarousel();
-                        filterProducts();
-                        return;
+import base64
+import json
+import os
+import re
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import requests
+
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "").strip()
+ADMIN_CHAT_ID = int(os.environ.get("ADMIN_CHAT_ID", "0") or 0)
+
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+GITHUB_REPO = "Faridperfume/farid-shop-bot"
+GITHUB_BRANCH = "main"
+
+PRODUCTS_FILE = "products.json"
+ORDERS_FILE = "orders.json"
+STATE_FILE = "bot_state.json"
+
+DEFAULT_CATEGORIES = [
+    "عطر و ادکلن",
+    "بهداشتی و اصلاح",
+    "مراقبت پوست و مو",
+]
+
+API_BASE = f"https://api.telegram.org/bot{BOT_TOKEN}"
+
+
+class HealthHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Farid Perfume Bot is running!")
+
+    def log_message(self, format, *args):
+        pass
+
+
+def start_web_server():
+    port = int(os.environ.get("PORT", 10000))
+    server = HTTPServer(("0.0.0.0", port), HealthHandler)
+    server.serve_forever()
+
+
+def load_json(path, default):
+    if not os.path.exists(path):
+        return default
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def save_json(path, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def upload_binary_to_github(repo_path, binary_data, commit_msg):
+    if not GITHUB_TOKEN:
+        return ""
+    url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{repo_path}"
+    headers = {
+        "Authorization": f"token {GITHUB_TOKEN}",
+        "Accept": "application/vnd.github.v3+json",
+    }
+    try:
+        sha = None
+        r_get = requests.get(url, headers=headers, params={"ref": GITHUB_BRANCH}, timeout=15)
+        if r_get.status_code == 200:
+            sha = r_get.json().get("sha")
+
+        encoded = base64.b64encode(binary_data).decode("utf-8")
+        payload = {
+            "message": commit_msg,
+            "content": encoded,
+            "branch": GITHUB_BRANCH,
+        }
+        if sha:
+            payload["sha"] = sha
+
+        r_put = requests.put(url, headers=headers, json=payload, timeout=20)
+        if r_put.status_code in (200, 201):
+            return f"https://raw.githubusercontent.com/{GITHUB_REPO}/{GITHUB_BRANCH}/{repo_path}"
+    except Exception as e:
+        print(f"GitHub image upload error ({repo_path}):", e)
+    return ""
+
+
+def sync_tg_photo_to_github(file_id, prod_idx):
+    if not file_id or not BOT_TOKEN or not GITHUB_TOKEN:
+        return ""
+    try:
+        file_info = tg_request("getFile", {"file_id": file_id}, timeout=15)
+        file_path = file_info.get("file_path")
+        if not file_path:
+            return ""
+        dl_url = f"https://api.telegram.org/file/bot{BOT_TOKEN}/{file_path}"
+        resp = requests.get(dl_url, timeout=20)
+        if resp.status_code == 200:
+            ext = os.path.splitext(file_path)[1] or ".jpg"
+            repo_path = f"images/prod_{prod_idx}_{int(time.time())}{ext}"
+            return upload_binary_to_github(repo_path, resp.content, f"Upload product image {prod_idx}")
+    except Exception as e:
+        print("Telegram photo download error:", e)
+    return ""
+
+
+def sync_file_to_github(filename, data_obj, commit_msg):
+    if not GITHUB_TOKEN:
+        return False
+    url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{filename}"
+    headers = {
+        "Authorization": f"token {GITHUB_TOKEN}",
+        "Accept": "application/vnd.github.v3+json",
+    }
+    try:
+        sha = None
+        r_get = requests.get(url, headers=headers, params={"ref": GITHUB_BRANCH}, timeout=15)
+        if r_get.status_code == 200:
+            sha = r_get.json().get("sha")
+
+        content_str = json.dumps(data_obj, ensure_ascii=False, indent=2)
+        encoded = base64.b64encode(content_str.encode("utf-8")).decode("utf-8")
+
+        payload = {
+            "message": commit_msg,
+            "content": encoded,
+            "branch": GITHUB_BRANCH,
+        }
+        if sha:
+            payload["sha"] = sha
+
+        r_put = requests.put(url, headers=headers, json=payload, timeout=15)
+        return r_put.status_code in (200, 201)
+    except Exception as e:
+        print(f"GitHub sync error ({filename}):", e)
+        return False
+
+
+def migrate_existing_photos(products):
+    updated = False
+    for idx, p in enumerate(products):
+        photo_id = p.get("photo_id")
+        img_url = p.get("image", "")
+        if photo_id and not img_url:
+            new_url = sync_tg_photo_to_github(photo_id, idx + 1)
+            if new_url:
+                p["image"] = new_url
+                updated = True
+    if updated:
+        save_json(PRODUCTS_FILE, products)
+        sync_file_to_github(PRODUCTS_FILE, products, "Auto-sync product images for website")
+
+
+def parse_int(val):
+    digits = re.sub(r"[^\d]", "", str(val or ""))
+    return int(digits) if digits else 0
+
+
+def format_toman(val):
+    num = parse_int(val)
+    if num <= 0:
+        return "نامشخص"
+    return f"{num:,} تومان"
+
+
+def tg_request(method, params=None, timeout=30):
+    url = f"{API_BASE}/{method}"
+    resp = requests.post(url, json=params or {}, timeout=timeout)
+    resp.raise_for_status()
+    data = resp.json()
+    if not data.get("ok"):
+        raise RuntimeError(f"Telegram API error: {data}")
+    return data.get("result")
+
+
+def send_message(chat_id, text, reply_markup=None):
+    payload = {"chat_id": chat_id, "text": text, "parse_mode": "HTML"}
+    if reply_markup is not None:
+        payload["reply_markup"] = reply_markup
+    return tg_request("sendMessage", payload)
+
+
+def send_photo(chat_id, photo_id, caption, reply_markup=None):
+    payload = {
+        "chat_id": chat_id,
+        "photo": photo_id,
+        "caption": caption,
+        "parse_mode": "HTML",
+    }
+    if reply_markup is not None:
+        payload["reply_markup"] = reply_markup
+    return tg_request("sendPhoto", payload)
+
+
+def delete_message(chat_id, message_id):
+    try:
+        tg_request("deleteMessage", {"chat_id": chat_id, "message_id": message_id})
+    except Exception:
+        pass
+
+
+def answer_callback(callback_query_id, text="", show_alert=False):
+    try:
+        tg_request(
+            "answerCallbackQuery",
+            {"callback_query_id": callback_query_id, "text": text, "show_alert": show_alert},
+        )
+    except Exception:
+        pass
+
+
+def is_admin(chat_id):
+    return ADMIN_CHAT_ID != 0 and int(chat_id) == int(ADMIN_CHAT_ID)
+
+
+def get_categories(products):
+    cats = list(DEFAULT_CATEGORIES)
+    for p in products:
+        c = (p.get("category") or "").strip()
+        if c and c not in cats:
+            cats.append(c)
+    return cats
+
+
+def get_user_cart(user_state, chat_id):
+    st = user_state.get(str(chat_id), {})
+    return st.get("cart", [])
+
+
+def set_user_cart(user_state, chat_id, cart):
+    key = str(chat_id)
+    st = user_state.get(key, {})
+    st["cart"] = cart
+    user_state[key] = st
+    save_json(STATE_FILE, user_state)
+
+
+def main_reply_keyboard(chat_id, cart_count=0):
+    cart_label = f"🛒 سبد خرید ({cart_count})" if cart_count > 0 else "🛒 سبد خرید"
+    rows = [
+        [{"text": "🛍 دسته‌بندی محصولات"}, {"text": cart_label}],
+        [{"text": "🔍 جستجوی محصول"}, {"text": "📦 پیگیری سفارش‌های من"}],
+        [{"text": "📞 پشتیبانی و مشاوره خرید"}],
+    ]
+    if is_admin(chat_id):
+        rows.append([{"text": "➕ افزودن محصول"}, {"text": "🗑 حذف محصول"}, {"text": "📋 لیست سفارش‌ها"}])
+    return {"keyboard": rows, "resize_keyboard": True}
+
+
+def categories_inline_kb(categories):
+    rows = [[{"text": f"📁 {cat}", "callback_data": f"cat:{idx}"}] for idx, cat in enumerate(categories)]
+    return {"inline_keyboard": rows}
+
+
+def products_inline_kb(products, cat_name):
+    rows = []
+    for idx, p in enumerate(products):
+        if (p.get("category") or "عمومی") == cat_name:
+            stock = parse_int(p.get("stock", 0))
+            badge = "✅" if stock > 0 else "❌ ناموجود"
+            rows.append(
+                [
+                    {
+                        "text": f"{badge} {p.get('name')} | {format_toman(p.get('price'))}",
+                        "callback_data": f"prod:{idx}",
                     }
-                }
-            } catch (e) {
-                console.log("Using initial showcase products");
-            }
-            allProducts = fallbackProducts;
-            buildCarousel();
-            filterProducts();
+                ]
+            )
+    rows.append([{"text": "🔙 بازگشت به دسته‌بندی‌ها", "callback_data": "back_cats"}])
+    return {"inline_keyboard": rows}
+
+
+def product_detail_kb(prod_idx, cat_idx, in_stock):
+    rows = []
+    if in_stock:
+        rows.append([{"text": "🛒 افزودن به سبد خرید", "callback_data": f"addcart:{prod_idx}"}])
+    else:
+        rows.append([{"text": "❌ موجودی این کالا به اتمام رسیده", "callback_data": "out_of_stock"}])
+    rows.append([{"text": "🛍 مشاهده سبد خرید و تسویه", "callback_data": "view_cart"}])
+    rows.append([{"text": "🔙 بازگشت به لیست محصولات", "callback_data": f"cat:{cat_idx}"}])
+    return {"inline_keyboard": rows}
+
+
+def show_home(chat_id, user_state):
+    cart = get_user_cart(user_state, chat_id)
+    text = (
+        "✨ <b>به فروشگاه اینترنتی فرید پرفیوم خوش آمدید!</b>
+
+"
+        "🌹 مرجع تخصصی عطر، ادکلن و محصولات مراقبتی با ضمانت اصالت.
+"
+        "از منوی پایین گزینه مورد نظر را انتخاب کنید:"
+    )
+    send_message(chat_id, text, main_reply_keyboard(chat_id, len(cart)))
+
+
+def show_categories_menu(chat_id, products):
+    cats = get_categories(products)
+    send_message(
+        chat_id,
+        "📁 <b>دسته‌بندی‌های فروشگاه:</b>
+لطفاً یک دسته‌بندی را انتخاب کنید:",
+        categories_inline_kb(cats),
+    )
+
+
+def show_product_card(chat_id, products, prod_idx):
+    if prod_idx < 0 or prod_idx >= len(products):
+        send_message(chat_id, "محصول مورد نظر یافت نشد.")
+        return
+    p = products[prod_idx]
+    cat_name = p.get("category", "عمومی")
+    cats = get_categories(products)
+    cat_idx = cats.index(cat_name) if cat_name in cats else 0
+    stock = parse_int(p.get("stock", 0))
+    desc = p.get("description") or "توضیحات تکمیلی ثبت نشده است."
+
+    caption = (
+        f"🏷 <b>{p.get('name')}</b>
+"
+        f"━━━━━━━━━━━━━━
+"
+        f"📁 دسته‌بندی: {cat_name}
+"
+        f"📝 توضیحات: {desc}
+"
+        f"💰 قیمت: <b>{format_toman(p.get('price'))}</b>
+"
+        f"📦 وضعیت موجودی: {'موجود (' + str(stock) + ' عدد)' if stock > 0 else '❌ ناموجود'}"
+    )
+    kb = product_detail_kb(prod_idx, cat_idx, stock > 0)
+    photo_id = p.get("photo_id")
+    if photo_id:
+        try:
+            send_photo(chat_id, photo_id, caption, kb)
+            return
+        except Exception:
+            pass
+    send_message(chat_id, caption, kb)
+
+
+def show_cart(chat_id, products, user_state):
+    cart = get_user_cart(user_state, chat_id)
+    if not cart:
+        send_message(
+            chat_id,
+            "🛒 <b>سبد خرید شما در حال حاضر خالی است.</b>
+برای انتخاب محصول وارد بخش دسته‌بندی‌ها شوید.",
+            main_reply_keyboard(chat_id, 0),
+        )
+        return
+
+    lines = ["🛒 <b>سبد خرید شما:</b>
+"]
+    total = 0
+    kb_rows = []
+
+    for item in cart:
+        p_idx = item["prod_idx"]
+        qty = item["qty"]
+        if 0 <= p_idx < len(products):
+            p = products[p_idx]
+            unit_price = parse_int(p.get("price"))
+            sub = unit_price * qty
+            total += sub
+            lines.append(
+                f"▫️ <b>{p['name']}</b>
+"
+                f"   تعداد: {qty} عدد × {format_toman(unit_price)} = <b>{format_toman(sub)}</b>"
+            )
+            kb_rows.append(
+                [
+                    {"text": f"➕ {p['name'][:15]}", "callback_data": f"c_inc:{p_idx}"},
+                    {"text": "➖", "callback_data": f"c_dec:{p_idx}"},
+                    {"text": "🗑 حذف", "callback_data": f"c_del:{p_idx}"},
+                ]
+            )
+
+    lines.append(f"
+━━━━━━━━━━━━━━
+💳 <b>جمع کل قابل پرداخت: {format_toman(total)}</b>")
+    kb_rows.append([{"text": "✅ نهایی کردن و ثبت سفارش", "callback_data": "checkout"}])
+    kb_rows.append([{"text": "🧹 خالی کردن سبد خرید", "callback_data": "clear_cart"}])
+
+    send_message(chat_id, "
+".join(lines), {"inline_keyboard": kb_rows})
+
+
+def handle_callback(cb, products, orders, user_state):
+    cb_id = cb.get("id")
+    data = cb.get("data") or ""
+    msg = cb.get("message") or {}
+    chat_id = msg.get("chat", {}).get("id")
+    message_id = msg.get("message_id")
+    if not chat_id:
+        return
+
+    if data == "out_of_stock":
+        answer_callback(cb_id, "این محصول فعلاً موجود نیست.", show_alert=True)
+        return
+
+    answer_callback(cb_id)
+
+    if data == "back_cats":
+        delete_message(chat_id, message_id)
+        show_categories_menu(chat_id, products)
+
+    elif data.startswith("cat:"):
+        cat_idx = int(data.split(":", 1)[1])
+        cats = get_categories(products)
+        if 0 <= cat_idx < len(cats):
+            cat_name = cats[cat_idx]
+            has_items = any((p.get("category") or "عمومی") == cat_name for p in products)
+            text = (
+                f"📁 <b>دسته‌بندی: {cat_name}</b>
+روی محصول مورد نظر کلیک کنید تا تصویر و جزئیات آن نمایش داده شود:"
+                if has_items
+                else f"📁 دسته‌بندی <b>{cat_name}</b> در حال حاضر خالی است."
+            )
+            delete_message(chat_id, message_id)
+            send_message(chat_id, text, products_inline_kb(products, cat_name))
+
+    elif data.startswith("prod:"):
+        prod_idx = int(data.split(":", 1)[1])
+        delete_message(chat_id, message_id)
+        show_product_card(chat_id, products, prod_idx)
+
+    elif data.startswith("addcart:"):
+        prod_idx = int(data.split(":", 1)[1])
+        if 0 <= prod_idx < len(products):
+            p = products[prod_idx]
+            stock = parse_int(p.get("stock", 0))
+            cart = get_user_cart(user_state, chat_id)
+            found = next((x for x in cart if x["prod_idx"] == prod_idx), None)
+            current_qty = found["qty"] if found else 0
+            if current_qty + 1 > stock:
+                send_message(chat_id, f"⚠️ حداکثر موجودی این محصول {stock} عدد است.")
+                return
+            if found:
+                found["qty"] += 1
+            else:
+                cart.append({"prod_idx": prod_idx, "qty": 1})
+            set_user_cart(user_state, chat_id, cart)
+            send_message(
+                chat_id,
+                f"✅ <b>«{p['name']}»</b> به سبد خرید اضافه شد!
+تعداد در سبد: {current_qty + 1} عدد",
+                main_reply_keyboard(chat_id, len(cart)),
+            )
+
+    elif data == "view_cart":
+        show_cart(chat_id, products, user_state)
+
+    elif data.startswith("c_inc:"):
+        prod_idx = int(data.split(":", 1)[1])
+        cart = get_user_cart(user_state, chat_id)
+        stock = parse_int(products[prod_idx].get("stock", 0)) if 0 <= prod_idx < len(products) else 0
+        for item in cart:
+            if item["prod_idx"] == prod_idx and item["qty"] < stock:
+                item["qty"] += 1
+        set_user_cart(user_state, chat_id, cart)
+        delete_message(chat_id, message_id)
+        show_cart(chat_id, products, user_state)
+
+    elif data.startswith("c_dec:"):
+        prod_idx = int(data.split(":", 1)[1])
+        cart = get_user_cart(user_state, chat_id)
+        for item in cart:
+            if item["prod_idx"] == prod_idx:
+                item["qty"] -= 1
+        cart = [x for x in cart if x["qty"] > 0]
+        set_user_cart(user_state, chat_id, cart)
+        delete_message(chat_id, message_id)
+        show_cart(chat_id, products, user_state)
+
+    elif data.startswith("c_del:"):
+        prod_idx = int(data.split(":", 1)[1])
+        cart = [x for x in get_user_cart(user_state, chat_id) if x["prod_idx"] != prod_idx]
+        set_user_cart(user_state, chat_id, cart)
+        delete_message(chat_id, message_id)
+        show_cart(chat_id, products, user_state)
+
+    elif data == "clear_cart":
+        set_user_cart(user_state, chat_id, [])
+        delete_message(chat_id, message_id)
+        send_message(chat_id, "🧹 سبد خرید شما خالی شد.", main_reply_keyboard(chat_id, 0))
+
+    elif data == "checkout":
+        cart = get_user_cart(user_state, chat_id)
+        if not cart:
+            send_message(chat_id, "سبد خرید شما خالی است.")
+            return
+        st = user_state.get(str(chat_id), {})
+        st["flow"] = "checkout_name"
+        user_state[str(chat_id)] = st
+        save_json(STATE_FILE, user_state)
+        send_message(
+            chat_id,
+            "📝 <b>تکمیل اطلاعات ارسال (مرحله ۱ از ۳)</b>
+
+لطفاً <b>نام و نام خانوادگی</b> تحویل‌گیرنده را بنویسید:
+(برای لغو /cancel را بفرستید)",
+        )
+
+    elif data.startswith("adm_cat:") and is_admin(chat_id):
+        st = user_state.get(str(chat_id), {})
+        if st.get("flow") == "admin_add_cat":
+            cats = get_categories(products)
+            cat_idx = int(data.split(":", 1)[1])
+            if 0 <= cat_idx < len(cats):
+                st["new_prod"] = {"category": cats[cat_idx]}
+                st["flow"] = "admin_add_name"
+                user_state[str(chat_id)] = st
+                save_json(STATE_FILE, user_state)
+                send_message(chat_id, f"✅ دسته‌بندی «{cats[cat_idx]}» انتخاب شد.
+
+۱. <b>نام محصول</b> را بنویسید:")
+
+    elif data.startswith("adm_del:") and is_admin(chat_id):
+        prod_idx = int(data.split(":", 1)[1])
+        if 0 <= prod_idx < len(products):
+            removed = products.pop(prod_idx)
+            save_json(PRODUCTS_FILE, products)
+            sync_file_to_github(PRODUCTS_FILE, products, f"Delete product {removed.get('name')}")
+            delete_message(chat_id, message_id)
+            send_message(chat_id, f"🗑 محصول «{removed.get('name')}» با موفقیت حذف شد.")
+
+
+def handle_message(msg, products, orders, user_state):
+    chat_id = msg.get("chat", {}).get("id")
+    if not chat_id:
+        return
+
+    key = str(chat_id)
+    st = user_state.get(key, {})
+    flow = st.get("flow")
+    text = (msg.get("text") or "").strip()
+    contact = msg.get("contact")
+    photos = msg.get("photo")
+
+    if text in ("/start", "شروع", "🏠 منوی اصلی"):
+        st.pop("flow", None)
+        user_state[key] = st
+        save_json(STATE_FILE, user_state)
+        show_home(chat_id, user_state)
+        return
+
+    if text == "/cancel":
+        st.pop("flow", None)
+        user_state[key] = st
+        save_json(STATE_FILE, user_state)
+        send_message(
+            chat_id,
+            "❌ عملیات لغو شد.",
+            main_reply_keyboard(chat_id, len(get_user_cart(user_state, chat_id))),
+        )
+        return
+
+    if text == "🛍 دسته‌بندی محصولات":
+        show_categories_menu(chat_id, products)
+        return
+
+    if text.startswith("🛒 سبد خرید"):
+        show_cart(chat_id, products, user_state)
+        return
+
+    if text == "🔍 جستجوی محصول":
+        st["flow"] = "search"
+        user_state[key] = st
+        save_json(STATE_FILE, user_state)
+        send_message(chat_id, "🔍 نام عطر یا محصول مورد نظر خود را بنویسید:")
+        return
+
+    if text == "📦 پیگیری سفارش‌های من":
+        mine = [o for o in orders if int(o.get("user_id", 0)) == int(chat_id)]
+        if not mine:
+            send_message(chat_id, "شما هنوز سفارشی ثبت نکرده‌اید.")
+            return
+        lines = ["📦 <b>آخرین سفارش‌های شما:</b>
+"]
+        for o in mine[-5:]:
+            items_txt = "، ".join([f"{i['name']} ({i['qty']} عدد)" for i in o.get("items", [])])
+            lines.append(
+                f"🔖 کد پیگیری: <b>{o.get('order_code')}</b>
+"
+                f"🛍 اقلام: {items_txt}
+"
+                f"💳 مبلغ کل: {format_toman(o.get('total_price'))}
+"
+                f"📌 وضعیت: در حال پردازش و هماهنگی ارسال
+"
+            )
+        send_message(chat_id, "
+".join(lines))
+        return
+
+    if text == "📞 پشتیبانی و مشاوره خرید":
+        send_message(
+            chat_id,
+            "💬 <b>پشتیبانی فروشگاه فرید پرفیوم</b>
+
+"
+            "برای مشاوره انتخاب عطر یا پیگیری سفارش می‌توانید مستقیماً پیام خود را همین‌جا بنویسید یا با مدیریت در ارتباط باشید.",
+        )
+        return
+
+    if is_admin(chat_id) and text in ("/add", "➕ افزودن محصول"):
+        st["flow"] = "admin_add_cat"
+        user_state[key] = st
+        save_json(STATE_FILE, user_state)
+        cats_kb = {
+            "inline_keyboard": [
+                [{"text": f"📁 {c}", "callback_data": f"adm_cat:{i}"}]
+                for i, c in enumerate(get_categories(products))
+            ]
         }
+        send_message(chat_id, "➕ دسته‌بندی محصول جدید را انتخاب کنید:", cats_kb)
+        return
 
-        document.querySelectorAll('.tab').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentCategory = btn.dataset.cat;
-                filterProducts();
-            });
-        });
+    if is_admin(chat_id) and text in ("/del", "🗑 حذف محصول"):
+        if not products:
+            send_message(chat_id, "محصولی برای حذف وجود ندارد.")
+            return
+        rows = [
+            [{"text": f"🗑 {p['name']} ({p['category']})", "callback_data": f"adm_del:{i}"}]
+            for i, p in enumerate(products)
+        ]
+        send_message(chat_id, "روی محصولی که می‌خواهید حذف شود کلیک کنید:", {"inline_keyboard": rows})
+        return
 
-        document.getElementById('searchInput').addEventListener('input', filterProducts);
+    if is_admin(chat_id) and text in ("/orders", "📋 لیست سفارش‌ها"):
+        if not orders:
+            send_message(chat_id, "هنوز سفارشی ثبت نشده است.")
+            return
+        lines = ["📋 <b>آخرین سفارش‌های مشتریان:</b>
+"]
+        for o in orders[-10:]:
+            items_txt = "، ".join([f"{i['name']} ×{i['qty']}" for i in o.get("items", [])])
+            lines.append(
+                f"🔖 <b>{o.get('order_code')}</b> | {format_toman(o.get('total_price'))}
+"
+                f"🛍 {items_txt}
+"
+                f"👤 {o.get('customer_name')} | 📞 {o.get('phone')}
+"
+                f"📍 {o.get('address')}
+"
+            )
+        send_message(chat_id, "
+".join(lines))
+        return
 
-        initStore();
-    </script>
-</body>
-</html>
+    if flow == "search" and text:
+        st.pop("flow", None)
+        user_state[key] = st
+        save_json(STATE_FILE, user_state)
+        matches = [(i, p) for i, p in enumerate(products) if text.lower() in p.get("name", "").lower()]
+        if not matches:
+            send_message(chat_id, f"❌ محصولی با عبارت «{text}» پیدا نشد.")
+            return
+        rows = [
+            [{"text": f"🛍 {p['name']} | {format_toman(p['price'])}", "callback_data": f"prod:{i}"}]
+            for i, p in matches
+        ]
+        send_message(chat_id, f"🔍 نتایج جستجو برای «{text}»:", {"inline_keyboard": rows})
+        return
+
+    if is_admin(chat_id) and flow and flow.startswith("admin_add_"):
+        np = st.get("new_prod", {})
+        if flow == "admin_add_name" and text:
+            np["name"] = text
+            st["flow"] = "admin_add_desc"
+            user_state[key] = st
+            save_json(STATE_FILE, user_state)
+            send_message(
+                chat_id,
+                "۲. <b>توضیحات محصول</b> را بنویسید (مثلاً: حجم ۱۰۰ میل، رایحه خنک و شیرین، ماندگاری بالا):
+(اگر توضیحی ندارید یک نقطه . بفرستید)",
+            )
+            return
+
+        if flow == "admin_add_desc" and text:
+            np["description"] = "" if text == "." else text
+            st["flow"] = "admin_add_price"
+            user_state[key] = st
+            save_json(STATE_FILE, user_state)
+            send_message(chat_id, "۳. <b>قیمت محصول</b> را به تومان وارد کنید (فقط عدد، مثال: 3500000):")
+            return
+
+        if flow == "admin_add_price" and text:
+            price_num = parse_int(text)
+            if price_num <= 0:
+                send_message(chat_id, "⚠️ لطفاً قیمت را به صورت عدد صحیح وارد کنید (مثال: 3500000):")
+                return
+            np["price"] = price_num
+            st["flow"] = "admin_add_stock"
+            user_state[key] = st
+            save_json(STATE_FILE, user_state)
+            send_message(chat_id, "۴. <b>تعداد موجودی</b> محصول را وارد کنید (مثال: 5):")
+            return
+
+        if flow == "admin_add_stock" and text:
+            if not text.isdigit():
+                send_message(chat_id, "⚠️ لطفاً موجودی را با عدد وارد کنید (مثال: 5):")
+                return
+            np["stock"] = int(text)
+            st["flow"] = "admin_add_photo"
+            user_state[key] = st
+            save_json(STATE_FILE, user_state)
+            send_message(
+                chat_id,
+                "۵. <b>عکس محصول</b> را همین‌جا بفرستید:
+(اگر فعلاً عکس ندارید کلمه <b>ندارم</b> را بفرستید)",
+            )
+            return
+
+        if flow == "admin_add_photo":
+            if photos:
+                file_id = photos[-1]["file_id"]
+                np["photo_id"] = file_id
+                img_url = sync_tg_photo_to_github(file_id, len(products) + 1)
+                if img_url:
+                    np["image"] = img_url
+            elif text == "ندارم":
+                np["photo_id"] = ""
+                np["image"] = ""
+            else:
+                send_message(chat_id, "لطفاً یک عکس ارسال کنید یا کلمه «ندارم» را بفرستید:")
+                return
+
+            products.append(np)
+            save_json(PRODUCTS_FILE, products)
+            saved_gh = sync_file_to_github(PRODUCTS_FILE, products, f"Add product {np['name']}")
+            st.pop("flow", None)
+            st.pop("new_prod", None)
+            user_state[key] = st
+            save_json(STATE_FILE, user_state)
+
+            msg_gh = "✅ در گیت‌هاب و سایت نیز ذخیره شد." if saved_gh else "⚠️ خطا در اتصال به گیت‌هاب."
+            send_message(
+                chat_id,
+                f"🎉 محصول <b>«{np['name']}»</b> با قیمت <b>{format_toman(np['price'])}</b> با موفقیت ثبت شد!
+{msg_gh}",
+                main_reply_keyboard(chat_id, len(get_user_cart(user_state, chat_id))),
+            )
+            return
+
+    if flow == "checkout_name" and text:
+        st["chk_name"] = text
+        st["flow"] = "checkout_phone"
+        user_state[key] = st
+        save_json(STATE_FILE, user_state)
+        kb = {
+            "keyboard": [
+                [{"text": "📱 ارسال شماره تماس من", "request_contact": True}],
+                [{"text": "🏠 منوی اصلی"}],
+            ],
+            "resize_keyboard": True,
+            "one_time_keyboard": True,
+        }
+        send_message(
+            chat_id,
+            "📞 <b>مرحله ۲ از ۳ — شماره تماس</b>
+
+روی دکمه <b>«📱 ارسال شماره تماس من»</b> در پایین صفحه بزنید یا شماره موبایل خود را تایپ کنید:",
+            kb,
+        )
+        return
+
+    if flow == "checkout_phone":
+        phone_val = contact.get("phone_number") if contact else text
+        if not phone_val or len(re.sub(r"[^\d]", "", phone_val)) < 10:
+            send_message(chat_id, "⚠️ شماره تماس معتبر نیست. لطفاً دکمه پایین را بزنید یا شماره ۱۱ رقمی وارد کنید:")
+            return
+        st["chk_phone"] = phone_val
+        st["flow"] = "checkout_address"
+        user_state[key] = st
+        save_json(STATE_FILE, user_state)
+        send_message(
+            chat_id,
+            "📍 <b>مرحله ۳ از ۳ — آدرس دقیق پستی</b>
+
+لطفاً استان، شهر، آدرس کامل و کد پستی خود را بنویسید:",
+            {"remove_keyboard": True},
+        )
+        return
+
+    if flow == "checkout_address" and text:
+        cart = get_user_cart(user_state, chat_id)
+        order_items = []
+        total_price = 0
+
+        for item in cart:
+            p_idx = item["prod_idx"]
+            qty = item["qty"]
+            if 0 <= p_idx < len(products):
+                p = products[p_idx]
+                price = parse_int(p.get("price"))
+                total_price += price * qty
+                order_items.append({"name": p["name"], "qty": qty, "price": price})
+                current_stock = parse_int(p.get("stock", 0))
+                p["stock"] = max(0, current_stock - qty)
+
+        order_code = f"FP-{int(time.time()) % 100000}"
+        order_record = {
+            "order_code": order_code,
+            "user_id": chat_id,
+            "items": order_items,
+            "total_price": total_price,
+            "customer_name": st.get("chk_name"),
+            "phone": st.get("chk_phone"),
+            "address": text,
+            "time": int(time.time()),
+        }
+        orders.append(order_record)
+        save_json(ORDERS_FILE, orders)
+        save_json(PRODUCTS_FILE, products)
+
+        sync_file_to_github(ORDERS_FILE, orders, f"New order {order_code}")
+        sync_file_to_github(PRODUCTS_FILE, products, f"Update stock after {order_code}")
+
+        st.pop("flow", None)
+        st.pop("chk_name", None)
+        st.pop("chk_phone", None)
+        st["cart"] = []
+        user_state[key] = st
+        save_json(STATE_FILE, user_state)
+
+        items_summary = "
+".join([f"▫️ {i['name']} ({i['qty']} عدد)" for i in order_items])
+        send_message(
+            chat_id,
+            f"🎉 <b>سفارش شما با موفقیت ثبت شد!</b>
+"
+            f"━━━━━━━━━━━━━━
+"
+            f"🔖 کد پیگیری: <b>{order_code}</b>
+"
+            f"🛍 اقلام سفارش:
+{items_summary}
+"
+            f"💳 مبلغ کل: <b>{format_toman(total_price)}</b>
+"
+            f"👤 تحویل‌گیرنده: {order_record['customer_name']}
+"
+            f"📞 تماس: {order_record['phone']}
+"
+            f"📍 آدرس: {order_record['address']}
+
+"
+            f"🙏 سپاس از خرید شما از <b>فرید پرفیوم</b>. همکاران ما جهت هماهنگی ارسال با شما تماس خواهند گرفت.",
+            main_reply_keyboard(chat_id, 0),
+        )
+
+        if ADMIN_CHAT_ID != 0:
+            try:
+                send_message(
+                    ADMIN_CHAT_ID,
+                    f"🚨 <b>سفارش جدید ثبت شد! ({order_code})</b>
+"
+                    f"━━━━━━━━━━━━━━
+"
+                    f"{items_summary}
+"
+                    f"💰 جمع کل: <b>{format_toman(total_price)}</b>
+"
+                    f"👤 مشتری: {order_record['customer_name']}
+"
+                    f"📞 تماس: {order_record['phone']}
+"
+                    f"📍 آدرس: {order_record['address']}",
+                )
+            except Exception:
+                pass
+        return
+
+    show_home(chat_id, user_state)
+
+
+def run_bot():
+    threading.Thread(target=start_web_server, daemon=True).start()
+    products = load_json(PRODUCTS_FILE, [])
+    orders = load_json(ORDERS_FILE, [])
+    user_state = load_json(STATE_FILE, {})
+    migrate_existing_photos(products)
+    offset = 0
+    print("Farid Perfume Pro Bot running...")
+
+    while True:
+        try:
+            updates = tg_request("getUpdates", params={"offset": offset, "timeout": 25}, timeout=35)
+            for upd in updates:
+                update_id = upd.get("update_id")
+                if update_id is not None:
+                    offset = update_id + 1
+                if "callback_query" in upd:
+                    handle_callback(upd["callback_query"], products, orders, user_state)
+                elif "message" in upd:
+                    handle_message(upd["message"], products, orders, user_state)
+        except Exception as e:
+            print("Loop error:", e)
+            time.sleep(3)
+
+
+if __name__ == "__main__":
+    run_bot()
